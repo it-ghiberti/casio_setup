@@ -1,7 +1,7 @@
 // Vercel serverless function — eventos próximos 7 días
 // Calendarios configurados via variables de entorno (ver .env.example)
 
-const TZ = 'America/Argentina/Buenos_Aires';
+const TZ = 'America/Monterrey';
 const DIAS_ES = ['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
 
 // Calendarios ICS (podés agregar/quitar los que quieras)
@@ -49,8 +49,8 @@ function parseICS(icsText, calName, todayStr, limitStr) {
               date:     startStr,
               dayLabel: DIAS_ES[startDate.getDay()],
               dateNum:  startStr.slice(8,10)+'/'+startStr.slice(5,7),
-              start:    isAllDay ? null : startDate.toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit', timeZone: TZ }),
-              end:      (!isAllDay && current.dtend) ? parseICSDate(current.dtend).toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit', timeZone: TZ }) : null,
+              start:    isAllDay ? null : startDate.toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit', timeZone: TZ }),
+              end:      (!isAllDay && current.dtend) ? parseICSDate(current.dtend).toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit', timeZone: TZ }) : null,
               allDay:   isAllDay,
               calendar: calName,
               sortKey:  startStr + (isAllDay ? 'T00:00' : startDate.toISOString().slice(10))
